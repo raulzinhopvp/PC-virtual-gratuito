@@ -1,0 +1,21 @@
+
+name: PC Windows Virtual
+
+on:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Informacoes do Windows
+        run: |
+          systeminfo
+          Get-PSDrive -PSProvider FileSystem
+          Get-CimInstance Win32_Processor
+        shell: powershell
+
+      - name: Teste concluido
+        run: echo "Windows funcionando!"
